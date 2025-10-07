@@ -144,13 +144,14 @@ class Score:
     def __init__(self):
         self.fonto = pg.font.SysFont("hgp創英角ﾎﾟｯﾌﾟ体", 30)
         self.color = (0, 0, 255)
-        self.score = 0
-        self.img = self.fonto.render(f"スコア：{self.score}", 0, self.color)
+        self.count = 0
+        self.img = self.fonto.render(f"スコア：{self.count}", 0, self.color)
         self.rct = self.img.get_rect()
-        self.rct.topleft = (100, 50)
+        #self.rct = (100, 50) 
+        self.rct.center = (100, HEIGHT - 50) 
 
     def update(self, screen: pg.Surface): 
-        self.img = self.fonto.render(f"スコア：{self.score}", 0, self.color)
+        self.img = self.fonto.render(f"スコア：{self.count}", 0, self.color)
         screen.blit(self.img, self.rct)
 
 def main():
@@ -193,7 +194,7 @@ def main():
             if beam is not None:
                 if beam.rct.colliderect(bomb.rct):
                     # ビームと爆弾の衝突判定
-                    score.score += 1 # ビームと爆弾の衝突後スコアを1加算
+                    score.count += 1 # ビームと爆弾の衝突後スコアを1加算
                     beam, bombs[b] = None, None
                     bird.change_img(6, screen)
         bombs = [bomb for bomb in bombs if bomb is not None]
