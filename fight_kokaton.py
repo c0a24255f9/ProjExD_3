@@ -176,7 +176,6 @@ def main():
         bird.update(key_lst, screen)
         if beam is not None:
             beam.update(screen)
-        #bomb.update(screen)
         if bomb is not None:
             bomb.update(screen)
         pg.display.update()
